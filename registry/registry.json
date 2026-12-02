@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "indice-pa",
   "source_repo": "dataciviclab/indice-pa",
-  "updated_at": "2026-11-24",
+  "updated_at": "2026-12-02",
   "gcs": {
     "clean": "year",
     "prefix": "indice-pa/"
@@ -25,7 +25,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 39437
+        "2026": 39442
       },
       "columns": [
         {
@@ -168,7 +168,7 @@
         "ipa_aree_organizzative_omogenee__ipa_aree_organizzative_omogenee_riepilogo"
       ],
       "last_run": {
-        "at": "2026-11-24T23:08:36.445868+00:00",
+        "at": "2026-12-02T00:40:34.249043+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -237,7 +237,7 @@
         "ipa_categorie_enti__ipa_categorie_enti"
       ],
       "last_run": {
-        "at": "2026-11-24T23:08:49.536337+00:00",
+        "at": "2026-12-02T00:40:54.486632+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -260,7 +260,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 40646
+        "2026": 40652
       },
       "columns": [
         {
@@ -321,7 +321,7 @@
         "ipa_domicili_digitali__ipa_domicili_digitali_riepilogo"
       ],
       "last_run": {
-        "at": "2026-11-24T23:09:05.590708+00:00",
+        "at": "2026-12-02T00:41:18.504439+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -345,7 +345,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 103419
+        "2026": 103542
       },
       "columns": [
         {
@@ -400,7 +400,7 @@
         "ipa_domicili_digitali_uo__ipa_domicili_digitali_uo_riepilogo"
       ],
       "last_run": {
-        "at": "2026-11-24T23:08:52.347621+00:00",
+        "at": "2026-12-02T00:40:56.731436+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -420,7 +420,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 23776
+        "2026": 23779
       },
       "columns": [
         {
@@ -586,7 +586,7 @@
         "ipa_enti__ipa_enti_riepilogo"
       ],
       "last_run": {
-        "at": "2026-11-24T23:09:15.318203+00:00",
+        "at": "2026-12-02T00:41:32.838284+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -608,7 +608,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 21008
+        "2026": 21010
       },
       "columns": [
         {
@@ -751,7 +751,7 @@
         "ipa_rtd__ipa_rtd_riepilogo"
       ],
       "last_run": {
-        "at": "2026-11-24T23:09:20.706270+00:00",
+        "at": "2026-12-02T00:41:37.511068+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -773,7 +773,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 10210
+        "2026": 10218
       },
       "columns": [
         {
@@ -829,7 +829,7 @@
         "ipa_servizi_digitali__ipa_servizi_digitali_riepilogo"
       ],
       "last_run": {
-        "at": "2026-11-24T23:09:27.952691+00:00",
+        "at": "2026-12-02T00:41:49.237658+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -911,7 +911,7 @@
         "ipa_servizi_uo__ipa_servizi_uo_riepilogo"
       ],
       "last_run": {
-        "at": "2026-11-24T23:09:31.511135+00:00",
+        "at": "2026-12-02T00:41:54.164966+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -932,7 +932,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 123309
+        "2026": 123432
       },
       "columns": [
         {
@@ -1075,7 +1075,7 @@
         "ipa_unita_organizzative__ipa_unita_organizzative_riepilogo"
       ],
       "last_run": {
-        "at": "2026-11-24T23:09:34.323872+00:00",
+        "at": "2026-12-02T00:41:58.058359+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1095,7 +1095,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 123309
+        "2026": 123432
       },
       "columns": [
         {
@@ -1354,7 +1354,7 @@
         "who_is_who_pa__who_is_who_pa"
       ],
       "last_run": {
-        "at": "2026-11-24T23:10:02.322760+00:00",
+        "at": "2026-12-02T00:42:44.440434+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
