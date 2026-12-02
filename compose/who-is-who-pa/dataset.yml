@@ -8,15 +8,11 @@ dataset:
   category: pa
   years: [2026]
 
+# Compose senza RAW: gli input sono tutti `support: type: dataset` qui sotto.
+# Il raw scaricava `ipa_enti` solo per far partire il CLEAN, che leggeva già
+# il support.
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "ipa_enti_ref"
-      type: local_file
-      args:
-        path: "../../out/data/clean/ipa_enti/2026/ipa_enti_2026_clean.parquet"
-        filename: "ipa_enti_2026_clean.parquet"
-      primary: true
+  enabled: false
 
 support:
   - name: ipa_enti
