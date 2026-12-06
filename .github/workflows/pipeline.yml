@@ -10,8 +10,8 @@ on:
     - cron: "0 6 1 * *"
   workflow_dispatch:
     inputs:
-      years:
-        description: "Anni (es. 2026)"
+      datasets:
+        description: "Uno o più slug separati da virgola (o path del dataset.yml). Vuoto = tutti. Vedi ADR-002."
         required: false
         default: ""
 
@@ -22,6 +22,9 @@ jobs:
     with:
       repo-slug: "indice-pa"
       run-command: "make run-all"
+      detect-paths: "datasets compose"
+      run-batch-command: "toolkit run --batch batch.txt"
+      datasets: ${{ inputs.datasets }}
     permissions:
       contents: write
       pull-requests: write
