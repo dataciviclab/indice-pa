@@ -83,7 +83,7 @@ mart:
   validate:
     table_rules:
       ipa_aree_organizzative_omogenee:
-        required_columns: [codice_ipa, codice_uni_aoo, denominazione_aoo, denominazione_ente, cod_aoo]
+        required_columns: [codice_ipa, denominazione_ente, codice_fiscale_ente, codice_uni_aoo, denominazione_aoo, data_istituzione, nome_responsabile, cognome_responsabile, mail_responsabile, telefono_responsabile, codice_comune_istat, codice_catastale_comune, cap, indirizzo, telefono, fax, mail1, tipo_mail1, mail2, tipo_mail2, mail3, tipo_mail3, protocollo_informatico, uri_protocollo_informatico, data_aggiornamento, cod_aoo]
         primary_key: [codice_uni_aoo]
         not_null:
           - codice_ipa
@@ -91,7 +91,7 @@ mart:
           - denominazione_aoo
         min_rows: 30000
       ipa_aree_organizzative_omogenee_riepilogo:
-        required_columns: [codice_ipa, denominazione_ente, n_aoo]
+        required_columns: [codice_ipa, denominazione_ente, n_aoo, con_responsabile, con_mail1, con_protocollo, pct_con_responsabile, pct_con_protocollo]
         primary_key: [codice_ipa]
         not_null:
           - codice_ipa
