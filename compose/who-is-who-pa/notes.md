@@ -14,6 +14,9 @@ Compose puro con `support:` dichiarati in `dataset.yml`. Il toolkit esegue i sup
 
 Tutte le colonne sono VARCHAR (CAST esplicito nei support upstream). Il compose preserva i tipi così come arrivano dai parquet upstream.
 
+- Clean: 49 colonne, una riga per UO, chiave `[codice_uni_uo]` (123.430 righe).
+- Mart `who_is_who_pa`: 23 colonne (le colonne dashboard + `codice_uni_uo` per l'identità della riga), chiave `[codice_uni_uo]`, 123.430 righe.
+
 ## Limiti
 
 - **DAIT non integrato**: il join con `dait_amministratori_locali` (sindaci, assessori) richiede una mappatura tra codice ISTAT (ipa_enti) e codifica DAIT (regione+comune). Il formato dei codici differisce. Soluzione: passare da `comuni_master` come bridge table.

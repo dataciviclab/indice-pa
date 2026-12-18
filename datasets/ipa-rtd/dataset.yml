@@ -6,7 +6,11 @@ dataset:
   source_id: "agid"
   tags: [pa, ipa, rtd, transizione, digitale]
   category: pa
+  description: "Responsabili della Transizione al Digitale (RTD, art. 17 CAD) da IndicePA (AgID): una riga per UO con il RTD assegnato, anagrafica, contatti e riferimenti dell'ente e della UO."
   years: [2026]
+  time_coverage:
+    start_year: 2026
+    end_year: 2026
 
 raw:
   output_policy: overwrite
@@ -26,14 +30,37 @@ clean:
     header: true
   required_columns:
     - codice_ipa
+    - denominazione_ente
+    - codice_fiscale_ente
+    - nome_categoria
     - codice_uni_uo
+    - descrizione_uo
+    - data_istituzione
     - nome_responsabile
     - cognome_responsabile
+    - mail_responsabile
+    - telefono_responsabile
+    - mail1
+    - tipo_mail1
+    - mail2
+    - tipo_mail2
+    - mail3
+    - tipo_mail3
+    - codice_comune_istat
+    - codice_catastale_comune
+    - cap
+    - indirizzo
+    - telefono
+    - fax
+    - data_aggiornamento
+    - tipologia
+    - codice_categoria
   validate:
     min_rows: 15000
     not_null:
       - codice_ipa
       - codice_uni_uo
+    primary_key: [codice_uni_uo]
 
 mart:
   tables:
@@ -47,6 +74,7 @@ mart:
   validate:
     table_rules:
       ipa_rtd:
+        required_columns: [codice_ipa, denominazione_ente, codice_fiscale_ente, nome_categoria, codice_uni_uo, descrizione_uo, data_istituzione, nome_responsabile, cognome_responsabile, mail_responsabile, telefono_responsabile, mail1, tipo_mail1, mail2, tipo_mail2, mail3, tipo_mail3, codice_comune_istat, codice_catastale_comune, cap, indirizzo, telefono, fax, data_aggiornamento, tipologia, codice_categoria]
         primary_key: [codice_uni_uo]
         not_null:
           - codice_ipa
@@ -54,6 +82,7 @@ mart:
           - nome_responsabile
         min_rows: 15000
       ipa_rtd_riepilogo:
+        required_columns: [codice_ipa, denominazione_ente, nome_categoria, tipologia, n_rtd, n_persone, con_mail, con_telefono]
         primary_key: [codice_ipa]
         not_null:
           - codice_ipa

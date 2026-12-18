@@ -6,7 +6,11 @@ dataset:
   source_id: "agid"
   tags: [pa, ipa, domicili, digitale, pec, serc]
   category: pa
+  description: "Domicili digitali (PEC/SERC) di enti e AOO della PA da IndicePA (AgID), ai sensi dell'art. 1 comma 1 lett. n-ter CAD: una riga per indirizzo elettronico associato a un ente o AOO, con data di pubblicazione e aggiornamento."
   years: [2026]
+  time_coverage:
+    start_year: 2026
+    end_year: 2026
 
 raw:
   output_policy: overwrite
@@ -27,13 +31,20 @@ clean:
   required_columns:
     - domicilio_digitale
     - tipo_domicilio_digitale
+    - data_pubblicazione
     - codice_ipa
+    - denominazione_ente
+    - codice_fiscale_ente
+    - nome_categoria
     - codice_uni_aoo
+    - descrizione_aoo
+    - data_aggiornamento
   validate:
     min_rows: 10000
     not_null:
       - domicilio_digitale
       - codice_ipa
+    primary_key: [codice_ipa, codice_uni_aoo, domicilio_digitale]
 
 mart:
   tables:
@@ -47,12 +58,14 @@ mart:
   validate:
     table_rules:
       ipa_domicili_digitali:
+        required_columns: [domicilio_digitale, tipo_domicilio_digitale, data_pubblicazione, codice_ipa, denominazione_ente, codice_fiscale_ente, nome_categoria, codice_uni_aoo, descrizione_aoo, data_aggiornamento]
         primary_key: [codice_ipa, codice_uni_aoo, domicilio_digitale]
         not_null:
           - domicilio_digitale
           - codice_ipa
         min_rows: 10000
       ipa_domicili_digitali_riepilogo:
+        required_columns: [codice_ipa, denominazione_ente, nome_categoria, n_domicili, n_pec, n_serc, n_con_aoo, n_indirizzi_distinti, prima_pubblicazione, ultimo_aggiornamento]
         primary_key: [codice_ipa]
         not_null:
           - codice_ipa

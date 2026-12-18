@@ -6,7 +6,11 @@ dataset:
   source_id: "agid"
   tags: [pa, ipa, categorie, lookup]
   category: pa
+  description: "Tabella di lookup delle categorie di ente IPA (AgID): codice, nome, tipologia e flag delle funzioni ammesse (SFE, UTD, NSO, AOO, UO). Una riga per categoria."
   years: [2026]
+  time_coverage:
+    start_year: 2026
+    end_year: 2026
 
 raw:
   output_policy: overwrite
@@ -28,11 +32,17 @@ clean:
     - codice_categoria
     - nome_categoria
     - tipologia_categoria
+    - sfe
+    - utd
+    - nso
+    - aoo
+    - uo
   validate:
     min_rows: 50
     not_null:
       - codice_categoria
       - nome_categoria
+    primary_key: [codice_categoria]
 
 mart:
   tables:
@@ -43,6 +53,7 @@ mart:
   validate:
     table_rules:
       ipa_categorie_enti:
+        required_columns: [codice_categoria, nome_categoria, tipologia_categoria, sfe, utd, nso, aoo, uo]
         primary_key: [codice_categoria]
         not_null:
           - codice_categoria

@@ -6,13 +6,21 @@ dataset:
   source_id: "agid"
   tags: [pa, ipa, aree, organizzative, omogenee]
   category: pa
+  description: "Anagrafe delle Aree Organizzative Omogenee (AOO) delle PA: una riga per AOO, con ente, contatti e sede. Fonte IndicePA (AGID)."
   years: [2026]
+  time_coverage:
+    start_year: 2026
+    end_year: 2026
 
 raw:
   output_policy: overwrite
   sources:
     - name: "ipa_aree_organizzative_omogenee"
       type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      freshness: probe
       args:
         url: "https://indicepa.gov.it/ipa-dati/dataset/15c8cc52-749a-4f64-9bd1-9c3bb4f6f3df/resource/cdaded04-f84e-4193-a720-47d6d5f422aa/download/aree-organizzative-omogenee.xlsx"
         filename: "aree-organizzative-omogenee.xlsx"
@@ -26,15 +34,42 @@ clean:
     header: true
   required_columns:
     - codice_ipa
+    - denominazione_ente
+    - codice_fiscale_ente
     - codice_uni_aoo
     - denominazione_aoo
-    - denominazione_ente
+    - data_istituzione
+    - nome_responsabile
+    - cognome_responsabile
+    - mail_responsabile
+    - telefono_responsabile
+    - codice_comune_istat
+    - codice_catastale_comune
+    - cap
+    - indirizzo
+    - telefono
+    - fax
+    - mail1
+    - tipo_mail1
+    - mail2
+    - tipo_mail2
+    - mail3
+    - tipo_mail3
+    - protocollo_informatico
+    - uri_protocollo_informatico
+    - data_aggiornamento
+    - cod_aoo
   validate:
     min_rows: 30000
+    # una riga = un'AOO; l'ente puo' avere piu' AOO (codice_ipa non e' unico)
+    primary_key: [codice_uni_aoo]
     not_null:
       - codice_ipa
       - codice_uni_aoo
       - denominazione_aoo
+      - denominazione_ente
+      - codice_fiscale_ente
+      - cod_aoo
 
 mart:
   tables:
@@ -48,6 +83,7 @@ mart:
   validate:
     table_rules:
       ipa_aree_organizzative_omogenee:
+        required_columns: [codice_ipa, codice_uni_aoo, denominazione_aoo, denominazione_ente, cod_aoo]
         primary_key: [codice_uni_aoo]
         not_null:
           - codice_ipa
@@ -55,6 +91,7 @@ mart:
           - denominazione_aoo
         min_rows: 30000
       ipa_aree_organizzative_omogenee_riepilogo:
+        required_columns: [codice_ipa, denominazione_ente, n_aoo]
         primary_key: [codice_ipa]
         not_null:
           - codice_ipa

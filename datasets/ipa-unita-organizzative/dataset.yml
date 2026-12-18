@@ -6,7 +6,11 @@ dataset:
   source_id: "agid"
   tags: [pa, ipa, unita, organizzative]
   category: pa
+  description: "Anagrafica delle Unità Organizzative (UO) degli enti PA da IndicePA (AgID): una riga per UO con codice univoco, ente, AOO, UO padre, responsabile, contatti, sede e data di aggiornamento."
   years: [2026]
+  time_coverage:
+    start_year: 2026
+    end_year: 2026
 
 raw:
   output_policy: overwrite
@@ -26,15 +30,38 @@ clean:
     header: true
   required_columns:
     - codice_ipa
-    - codice_uni_uo
-    - descrizione_uo
     - denominazione_ente
+    - codice_fiscale_ente
+    - codice_uni_uo
+    - codice_uni_aoo
+    - codice_uni_uo_padre
+    - descrizione_uo
+    - data_istituzione
+    - nome_responsabile
+    - cognome_responsabile
+    - mail_responsabile
+    - telefono_responsabile
+    - codice_comune_istat
+    - codice_catastale_comune
+    - cap
+    - indirizzo
+    - telefono
+    - fax
+    - mail1
+    - tipo_mail1
+    - mail2
+    - tipo_mail2
+    - mail3
+    - tipo_mail3
+    - data_aggiornamento
+    - url
   validate:
     min_rows: 100000
     not_null:
       - codice_ipa
       - codice_uni_uo
       - descrizione_uo
+    primary_key: [codice_uni_uo]
 
 mart:
   tables:
@@ -48,6 +75,7 @@ mart:
   validate:
     table_rules:
       ipa_unita_organizzative:
+        required_columns: [codice_ipa, denominazione_ente, codice_fiscale_ente, codice_uni_uo, codice_uni_aoo, codice_uni_uo_padre, descrizione_uo, data_istituzione, nome_responsabile, cognome_responsabile, mail_responsabile, telefono_responsabile, codice_comune_istat, codice_catastale_comune, cap, indirizzo, telefono, fax, mail1, tipo_mail1, mail2, tipo_mail2, mail3, tipo_mail3, data_aggiornamento, url]
         primary_key: [codice_uni_uo]
         not_null:
           - codice_ipa
@@ -55,6 +83,7 @@ mart:
           - descrizione_uo
         min_rows: 100000
       ipa_unita_organizzative_riepilogo:
+        required_columns: [codice_ipa, denominazione_ente, n_uo, n_aoo, con_padre, con_responsabile, con_mail_responsabile, con_mail1, pct_con_responsabile, pct_con_mail]
         primary_key: [codice_ipa]
         not_null:
           - codice_ipa

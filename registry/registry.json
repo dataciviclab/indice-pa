@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "indice-pa",
   "source_repo": "dataciviclab/indice-pa",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-18",
   "gcs": {
     "clean": "year",
     "prefix": "indice-pa/"
@@ -11,6 +11,7 @@
     {
       "slug": "ipa_aree_organizzative_omogenee",
       "name": "Ipa Aree Organizzative Omogenee",
+      "description": "Anagrafe delle Aree Organizzative Omogenee (AOO) delle PA: una riga per AOO, con ente, contatti e sede. Fonte IndicePA (AGID).",
       "source_id": "agid",
       "tags": [
         "pa",
@@ -25,7 +26,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 39436
+        "2026": 39443
       },
       "columns": [
         {
@@ -168,7 +169,7 @@
         "ipa_aree_organizzative_omogenee__ipa_aree_organizzative_omogenee_riepilogo"
       ],
       "last_run": {
-        "at": "2026-12-02T22:18:01.027645+00:00",
+        "at": "2026-12-15T20:18:39.646473+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -176,6 +177,7 @@
     {
       "slug": "ipa_categorie_enti",
       "name": "Ipa Categorie Enti",
+      "description": "Tabella di lookup delle categorie di ente IPA (AgID): codice, nome, tipologia e flag delle funzioni ammesse (SFE, UTD, NSO, AOO, UO). Una riga per categoria.",
       "source_id": "agid",
       "tags": [
         "pa",
@@ -245,6 +247,7 @@
     {
       "slug": "ipa_domicili_digitali",
       "name": "Ipa Domicili Digitali",
+      "description": "Domicili digitali (PEC/SERC) di enti e AOO della PA da IndicePA (AgID), ai sensi dell'art. 1 comma 1 lett. n-ter CAD: una riga per indirizzo elettronico associato a un ente o AOO, con data di pubblicazione e aggiornamento.",
       "source_id": "agid",
       "tags": [
         "pa",
@@ -329,6 +332,7 @@
     {
       "slug": "ipa_domicili_digitali_uo",
       "name": "Ipa Domicili Digitali Uo",
+      "description": "Domicili digitali (PEC/SERC) delle Unità Organizzative da IndicePA (AgID): una riga per indirizzo associato a una UO (solo UO con AOO associata), con ente, UO e AOO di riferimento.",
       "source_id": "agid",
       "tags": [
         "pa",
@@ -408,6 +412,7 @@
     {
       "slug": "ipa_enti",
       "name": "Ipa Enti",
+      "description": "Anagrafica completa degli enti registrati in IndicePA (AgID): codice IPA, denominazione, categoria, natura, localizzazione, contatti, responsabile e sito. Include tutte le categorie (PA, stazioni appaltanti, gestori, società).",
       "source_id": "agid",
       "tags": [
         "pa",
@@ -594,6 +599,7 @@
     {
       "slug": "ipa_rtd",
       "name": "Ipa Rtd",
+      "description": "Responsabili della Transizione al Digitale (RTD, art. 17 CAD) da IndicePA (AgID): una riga per UO con il RTD assegnato, anagrafica, contatti e riferimenti dell'ente e della UO.",
       "source_id": "agid",
       "tags": [
         "pa",
@@ -759,6 +765,7 @@
     {
       "slug": "ipa_servizi_digitali",
       "name": "Ipa Servizi Digitali",
+      "description": "Servizi digitali erogati in rete dagli enti da IndicePA (AgID, art. 1 CAD): una riga per servizio dell'ente con identificativo, tipologia, descrizione, URL e data di aggiornamento.",
       "source_id": "agid",
       "tags": [
         "pa",
@@ -837,6 +844,7 @@
     {
       "slug": "ipa_servizi_uo",
       "name": "Ipa Servizi Uo",
+      "description": "Servizi erogati dalle Unità Organizzative da IndicePA (AgID): una riga per coppia UO-servizio con ente, UO, identificativo e descrizione del servizio, categoria e data di aggiornamento.",
       "source_id": "agid",
       "tags": [
         "pa",
@@ -919,6 +927,7 @@
     {
       "slug": "ipa_unita_organizzative",
       "name": "Ipa Unita Organizzative",
+      "description": "Anagrafica delle Unità Organizzative (UO) degli enti PA da IndicePA (AgID): una riga per UO con codice univoco, ente, AOO, UO padre, responsabile, contatti, sede e data di aggiornamento.",
       "source_id": "agid",
       "tags": [
         "pa",
@@ -1083,6 +1092,7 @@
     {
       "slug": "who_is_who_pa",
       "name": "Who Is Who Pa",
+      "description": "Compose who is who della PA: una riga per Unità Organizzativa con ente, categoria, vertice, responsabile UO, AOO, RTD e flag/domicili digitali di ente e UO; vista unica per dashboard e analisi organizzativa.",
       "source_id": "dataciviclab_composite",
       "tags": [
         "pa",
@@ -1542,7 +1552,10 @@
       "dataset": "who_is_who_pa",
       "table": "who_is_who_pa",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_uni_uo"
+      ]
     }
   ],
   "checks": [],

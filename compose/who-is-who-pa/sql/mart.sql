@@ -23,6 +23,8 @@ SELECT
     ente_ha_domicilio,
     uo_ha_domicilio,
     uo_domicilio_digitale,
-    uo_tipo_domicilio
+    uo_tipo_domicilio,
+    -- Chiave della UO (il mart è 1 riga per UO; additiva per il contratto)
+    codice_uni_uo
 FROM clean_input
 ORDER BY denominazione_ente, descrizione_uo

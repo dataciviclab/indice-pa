@@ -6,7 +6,11 @@ dataset:
   source_id: "dataciviclab_composite"
   tags: [pa, who, is, who]
   category: pa
+  description: "Compose who is who della PA: una riga per Unità Organizzativa con ente, categoria, vertice, responsabile UO, AOO, RTD e flag/domicili digitali di ente e UO; vista unica per dashboard e analisi organizzativa."
   years: [2026]
+  time_coverage:
+    start_year: 2026
+    end_year: 2026
 
 # Compose senza RAW: gli input sono tutti `support: type: dataset` qui sotto.
 # Il raw scaricava `ipa_enti` solo per far partire il CLEAN, che leggeva già
@@ -49,8 +53,60 @@ clean:
   read:
     source: "config_only"
     mode: "latest"
+  required_columns:
+    - codice_ipa
+    - denominazione_ente
+    - codice_fiscale_ente
+    - codice_categoria
+    - nome_categoria
+    - tipologia_categoria
+    - tipologia
+    - codice_istat
+    - acronimo
+    - vertice_ente_titolo
+    - vertice_ente_nome
+    - vertice_ente_cognome
+    - sito_istituzionale
+    - codice_uni_uo
+    - descrizione_uo
+    - codice_uni_uo_padre
+    - uo_data_istituzione
+    - uo_resp_nome
+    - uo_resp_cognome
+    - uo_resp_email
+    - uo_resp_telefono
+    - uo_mail
+    - uo_tipo_mail
+    - uo_mail2
+    - uo_tipo_mail2
+    - codice_uni_aoo
+    - denominazione_aoo
+    - aoo_resp_nome
+    - aoo_resp_cognome
+    - aoo_mail
+    - aoo_tipo_mail
+    - protocollo_informatico
+    - uri_protocollo_informatico
+    - rtd_nome
+    - rtd_cognome
+    - rtd_mail
+    - ente_n_domicili
+    - ente_n_pec
+    - ente_n_serc
+    - ente_ha_domicilio
+    - uo_n_domicili
+    - uo_domicilio_digitale
+    - uo_tipo_domicilio
+    - uo_ha_domicilio
+    - codice_comune_istat
+    - codice_catastale_comune
+    - cap
+    - indirizzo
+    - ente_codice_comune_istat
   validate:
     min_rows: 100000
+    primary_key: [codice_uni_uo]
+    not_null: [codice_uni_uo]
 
 mart:
   tables:
@@ -59,6 +115,9 @@ mart:
   validate:
     table_rules:
       who_is_who_pa:
+        required_columns: [codice_ipa, denominazione_ente, codice_categoria, nome_categoria, tipologia, vertice_ente_titolo, descrizione_uo, uo_resp_nome, uo_resp_cognome, uo_resp_email, uo_resp_telefono, uo_mail, uo_tipo_mail, codice_uni_aoo, denominazione_aoo, rtd_nome, rtd_cognome, rtd_mail, ente_ha_domicilio, uo_ha_domicilio, uo_domicilio_digitale, uo_tipo_domicilio, codice_uni_uo]
+        primary_key: [codice_uni_uo]
+        not_null: [codice_uni_uo]
         min_rows: 100000
 
 validation:

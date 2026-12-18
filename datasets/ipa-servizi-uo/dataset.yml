@@ -6,7 +6,11 @@ dataset:
   source_id: "agid"
   tags: [pa, ipa, servizi, uo]
   category: pa
+  description: "Servizi erogati dalle Unità Organizzative da IndicePA (AgID): una riga per coppia UO-servizio con ente, UO, identificativo e descrizione del servizio, categoria e data di aggiornamento."
   years: [2026]
+  time_coverage:
+    start_year: 2026
+    end_year: 2026
 
 raw:
   output_policy: overwrite
@@ -26,15 +30,22 @@ clean:
     header: true
   required_columns:
     - codice_ipa
+    - denominazione_ente
+    - codice_fiscale_ente
+    - nome_categoria
     - codice_uni_uo
+    - descrizione_uo
     - id_servizio
+    - categoria_servizio
     - descrizione_servizio
+    - data_aggiornamento
   validate:
     min_rows: 5000
     not_null:
       - codice_ipa
       - codice_uni_uo
       - id_servizio
+    primary_key: [codice_uni_uo, id_servizio]
 
 mart:
   tables:
@@ -48,6 +59,7 @@ mart:
   validate:
     table_rules:
       ipa_servizi_uo:
+        required_columns: [codice_ipa, denominazione_ente, codice_fiscale_ente, nome_categoria, codice_uni_uo, descrizione_uo, id_servizio, categoria_servizio, descrizione_servizio, data_aggiornamento]
         primary_key: [codice_uni_uo, id_servizio]
         not_null:
           - codice_ipa
@@ -55,6 +67,7 @@ mart:
           - id_servizio
         min_rows: 5000
       ipa_servizi_uo_riepilogo:
+        required_columns: [codice_ipa, denominazione_ente, n_servizi, n_uo_con_servizi, n_servizi_unici, n_categorie]
         primary_key: [codice_ipa]
         not_null:
           - codice_ipa
