@@ -26,7 +26,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 39443
+        "2026": 39438
       },
       "columns": [
         {
@@ -169,7 +169,7 @@
         "ipa_aree_organizzative_omogenee__ipa_aree_organizzative_omogenee_riepilogo"
       ],
       "last_run": {
-        "at": "2026-12-15T20:18:39.646473+00:00",
+        "at": "2026-12-18T16:19:18.896548+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -191,7 +191,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 53
+        "2026": 54
       },
       "columns": [
         {
@@ -239,7 +239,7 @@
         "ipa_categorie_enti__ipa_categorie_enti"
       ],
       "last_run": {
-        "at": "2026-12-02T22:18:15.845978+00:00",
+        "at": "2026-12-18T16:19:29.524902+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -263,7 +263,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 40647
+        "2026": 40646
       },
       "columns": [
         {
@@ -324,7 +324,7 @@
         "ipa_domicili_digitali__ipa_domicili_digitali_riepilogo"
       ],
       "last_run": {
-        "at": "2026-12-02T22:18:34.997710+00:00",
+        "at": "2026-12-18T16:19:31.353524+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -349,7 +349,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 103543
+        "2026": 103687
       },
       "columns": [
         {
@@ -404,7 +404,7 @@
         "ipa_domicili_digitali_uo__ipa_domicili_digitali_uo_riepilogo"
       ],
       "last_run": {
-        "at": "2026-12-02T22:18:17.730995+00:00",
+        "at": "2026-12-18T16:19:38.776916+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -591,7 +591,7 @@
         "ipa_enti__ipa_enti_riepilogo"
       ],
       "last_run": {
-        "at": "2026-12-02T22:18:47.081983+00:00",
+        "at": "2026-12-18T16:19:54.260631+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -757,7 +757,7 @@
         "ipa_rtd__ipa_rtd_riepilogo"
       ],
       "last_run": {
-        "at": "2026-12-02T22:18:53.113335+00:00",
+        "at": "2026-12-18T16:19:58.522450+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -780,7 +780,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 10217
+        "2026": 10280
       },
       "columns": [
         {
@@ -836,7 +836,7 @@
         "ipa_servizi_digitali__ipa_servizi_digitali_riepilogo"
       ],
       "last_run": {
-        "at": "2026-12-02T22:19:02.493124+00:00",
+        "at": "2026-12-18T16:20:05.392961+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -858,7 +858,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 6234
+        "2026": 6244
       },
       "columns": [
         {
@@ -919,7 +919,7 @@
         "ipa_servizi_uo__ipa_servizi_uo_riepilogo"
       ],
       "last_run": {
-        "at": "2026-12-02T22:19:06.893619+00:00",
+        "at": "2026-12-18T16:20:09.859129+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -941,7 +941,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 123430
+        "2026": 123520
       },
       "columns": [
         {
@@ -1084,7 +1084,7 @@
         "ipa_unita_organizzative__ipa_unita_organizzative_riepilogo"
       ],
       "last_run": {
-        "at": "2026-12-02T22:19:10.896440+00:00",
+        "at": "2026-12-18T16:20:12.951075+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1105,7 +1105,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 123430
+        "2026": 123520
       },
       "columns": [
         {
@@ -1364,7 +1364,7 @@
         "who_is_who_pa__who_is_who_pa"
       ],
       "last_run": {
-        "at": "2026-12-02T22:19:43.646099+00:00",
+        "at": "2026-12-18T16:19:16.505270+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
