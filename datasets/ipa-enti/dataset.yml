@@ -6,7 +6,11 @@ dataset:
   source_id: "agid"
   tags: [pa, ipa, enti]
   category: pa
+  description: "Anagrafica completa degli enti registrati in IndicePA (AgID): codice IPA, denominazione, categoria, natura, localizzazione, contatti, responsabile e sito. Include tutte le categorie (PA, stazioni appaltanti, gestori, società)."
   years: [2026]
+  time_coverage:
+    start_year: 2026
+    end_year: 2026
 
 raw:
   output_policy: overwrite
@@ -32,13 +36,40 @@ clean:
   required_columns:
     - codice_ipa
     - denominazione_ente
+    - codice_fiscale_ente
     - tipologia
     - codice_categoria
+    - codice_natura
+    - codice_ateco
+    - ente_in_liquidazione
+    - codice_miur
+    - codice_istat
+    - acronimo
+    - nome_responsabile
+    - cognome_responsabile
+    - titolo_responsabile
+    - codice_comune_istat
+    - codice_catastale_comune
+    - cap
+    - indirizzo
+    - mail1
+    - tipo_mail1
+    - mail2
+    - tipo_mail2
+    - mail3
+    - tipo_mail3
+    - mail4
+    - tipo_mail4
+    - mail5
+    - tipo_mail5
+    - sito_istituzionale
+    - data_aggiornamento
   validate:
     min_rows: 10000
     not_null:
       - codice_ipa
       - denominazione_ente
+    primary_key: [codice_ipa]
 
 mart:
   tables:
@@ -52,12 +83,14 @@ mart:
   validate:
     table_rules:
       ipa_enti:
+        required_columns: [codice_ipa, denominazione_ente, codice_fiscale_ente, tipologia, codice_categoria, codice_natura, codice_ateco, ente_in_liquidazione, codice_miur, codice_istat, acronimo, nome_responsabile, cognome_responsabile, titolo_responsabile, codice_comune_istat, codice_catastale_comune, cap, indirizzo, mail1, tipo_mail1, mail2, tipo_mail2, mail3, tipo_mail3, mail4, tipo_mail4, mail5, tipo_mail5, sito_istituzionale, data_aggiornamento]
         primary_key: [codice_ipa]
         not_null:
           - codice_ipa
           - denominazione_ente
         min_rows: 10000
       ipa_enti_riepilogo:
+        required_columns: [codice_categoria, tipologia, n_enti, con_codice_fiscale, con_codice_miur, con_codice_istat, con_responsabile, con_sito, in_liquidazione, pct_con_responsabile]
         primary_key: [codice_categoria, tipologia]
         not_null:
           - codice_categoria
