@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-from lab_connectors.duckdb.queries import load_mart_table, query_clean
+from lab_connectors.duckdb.queries import load_mart_table
 
 # -- Config --------------------------------------------------------------
 PREFIX = "indice-pa/"
@@ -49,11 +49,6 @@ def get_last_updated() -> str:
     except Exception:
         pass
     return "N/A"
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query(sql: str, year: int = 2026, slug: str = "") -> pd.DataFrame:
-    return query_clean(slug or "who_is_who_pa", sql, [year], prefix=PREFIX, local_root=_LOCAL_ROOT)
 
 
 # -- Compose (cached once) -----------------------------------------------
